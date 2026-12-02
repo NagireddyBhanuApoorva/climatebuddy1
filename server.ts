@@ -590,6 +590,22 @@ async function startServer() {
     const saved = db
       .prepare('SELECT * FROM calculations WHERE id = ? AND user_id = ?')
       .get(Number(insert.lastInsertRowid), user.id) as unknown as CalculationRow;
+    // Send carbon report notification through n8n
+if (user.notifications_enabled && process.env.N8N_WEBHOOK_URL) {
+  void fetch(process.env.N8N_WEBHOOK_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      name: user.full_name,
+      email: user.email,
+      totalEmission: saved.total_co2,
+    }),
+  }).catch((error) => {
+    console.error('n8n notification failed:', error);
+  });
+}
 
     res.status(201).json({
       calculation: mapCalculation(saved),
