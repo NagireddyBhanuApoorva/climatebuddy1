@@ -1,0 +1,8 @@
+{
+  "name": "ClimateBuddy — Smart Carbon Footprint Tracker",
+  "description": "Calculate your daily carbon footprint, understand your environmental impact, and reduce CO2 emissions through personalized eco-friendly tips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
